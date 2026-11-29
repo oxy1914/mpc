@@ -1,14 +1,13 @@
 ---
 name: retro
 description: "Conduct a retrospective on a coding session."
-disable-model-invocation: true
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
 ## Steps
 
-1. Call the Skill tool with `writing-for-agents` for the writing style guide.
+1. Read `~/.pi/agent/prompts/writing-for-agents.md`: the writing guide every candidate you propose must follow. Done when you have read it in full, before proposing anything.
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 
@@ -36,9 +35,10 @@ This means that the review agent should be responsible for imposing coding stand
 
 ### Files
 
-You have access to several files in the repo:
+You have access to several files in the repo and in the agent's global environment:
 
 - `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
-- Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+- Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. When a candidate is a skill, read `~/.pi/agent/prompts/reference/writing-for-agents-mechanics.md` for frontmatter, the invocation choice, and router skills before writing it.
+- Prompt templates (`~/.pi/agent/prompts/*.md`, run as `/<name>`): never advertised to the model, so they cost no context load until a human types them. A template reached by another template is a plain file pointed at by absolute path, not a skill. Reference material disclosed behind a pointer goes in `~/.pi/agent/prompts/reference/`, which is not command-discovered.

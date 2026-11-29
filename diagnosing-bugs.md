@@ -18,7 +18,7 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear me
 
 ## Redact
 
-This skill has you show commands, outputs and captured artifacts, and hand briefs to subagents. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. C artifacts leak more than you expect: core dumps contain whole heap contents, `strace -s 256` prints buffer payloads, `LD_PRELOAD` interposers can log keys, and `gdb`'s `p token` prints it back to you. Quote only the lines that carry the signal.
+This command has you show commands, outputs and captured artifacts, and hand briefs to subagents. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. C artifacts leak more than you expect: core dumps contain whole heap contents, `strace -s 256` prints buffer payloads, `LD_PRELOAD` interposers can log keys, and `gdb`'s `p token` prints it back to you. Quote only the lines that carry the signal.
 
 When capturing environment, list only the variables that matter (`env | grep -E '^(LANG|TZ|LD_|MALLOC_)'`), not the whole environment. Don't hand a raw core dump to anyone — extract the backtrace first, then redact.
 
@@ -28,7 +28,7 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 ## Parent owns the judgement, agents own the work
 
-This skill is multi-agent when the `Agent` tool is available. If it is not in your toolset, do everything inline — the phases stand without delegation.
+This command is multi-agent when the `Agent` tool is available. If it is not in your toolset, do everything inline — the phases stand without delegation.
 
 Why the split is **asymmetric**: reading is cheap to hand off and parallelises; the feedback loop is iterative, depends on what the last run showed, and is where debugging is won or lost. A subagent that never saw the failure cannot judge whether a loop is red-capable. So:
 
@@ -89,7 +89,7 @@ At ~70% context: stop, bring the case file up to date, and tell the operator to 
 
 ## Phase 1: Build a feedback loop
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at source will save you.
+**This is the loop.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at source will save you.
 
 Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
 
@@ -159,7 +159,7 @@ Phase 1 is done when the loop is **tight** and **red-capable**: you can name **o
 - [ ] **Fast**: seconds, not minutes.
 - [ ] **Agent-runnable**: you can run it unattended; a human in the loop only via `scripts/hitl-loop.template.sh`.
 
-If you catch yourself reading source to build a theory before this command exists, **stop: jumping straight to a hypothesis is the exact failure this skill prevents.** No red-capable command, no Phase 2.
+If you catch yourself reading source to build a theory before this command exists, **stop: jumping straight to a hypothesis is the exact failure this loop prevents.** No red-capable command, no Phase 2.
 
 ## Phase 2: Reproduce + minimise
 

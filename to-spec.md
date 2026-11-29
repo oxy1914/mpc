@@ -1,10 +1,9 @@
 ---
 name: to-spec
 description: "Turn the current conversation into a spec and save it as a local markdown file in the project: no interview, just synthesis of what you've already discussed."
-disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+This command takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
 Specs and tickets are **local markdown files in the project**, never an external tracker. The spec goes to `.scratch/<feature-slug>/spec.md` (kebab-case slug from the feature name); its tickets will go beside it under `.scratch/<feature-slug>/issues/`, one numbered file per ticket. If the repo already keeps specs and tickets in `docs/` or `specs/`, use that directory with the same file names.
 

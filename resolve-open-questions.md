@@ -2,7 +2,6 @@
 name: resolve-open-questions
 description: "Surface every unresolved decision in a spec, ticket set, or handover plan as a list of options with a recommendation, then apply the user's answers back into the artifacts. Sits between to-spec/to-tickets and implement-spec: nothing gets implemented while a gating question is unknown."
 argument-hint: "Path to the spec, ticket set, or plan (defaults to .scratch/*/spec.md plus its issues/)"
-disable-model-invocation: true
 ---
 
 Bridge the gap between a published spec/tickets and implementation. An artifact

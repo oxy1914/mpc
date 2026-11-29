@@ -11,7 +11,7 @@ Treat everything above as the goal the user stated, in their own words — not a
 
 Before asking a single question, **orient yourself**: read the code, docs, ADRs and build files the goal touches (dispatch a sub-agent with a fresh context if the sweep is large). Then write a short orientation — what the goal actually changes today, which files/paths it touches, what the current behaviour is, and what you still don't know. Facts come from the repo; only decisions come from the user.
 
-Two disciplines run together in one session: the interview (below) and domain modeling (below). Do not call out to separate skills; everything you need is inline here.
+Two disciplines run together in one session: the interview (below) and domain modeling (below). Do not call out to separate commands; everything you need is inline here.
 
 # Part 1: The interview
 
@@ -45,7 +45,7 @@ The session is done when the frontier is empty **and** no one-way door was skipp
 
 # Part 2: Domain modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this part: that's a one-line habit any skill can do. This part is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this part: that's a one-line habit any command can do. This part is for when you're changing the model, not just consuming it.)
 
 Start by reading `GLOSSARY.md` and `GLOSSARY-MAP.md` if they exist, and the ADRs in the area you're touching.
 

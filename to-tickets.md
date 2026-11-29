@@ -1,7 +1,6 @@
 ---
 name: to-tickets
 description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as one local markdown file per ticket under .scratch/<feature-slug>/issues/ in the project.
-disable-model-invocation: true
 ---
 
 # To Tickets

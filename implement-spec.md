@@ -1,7 +1,6 @@
 ---
 name: implement-spec
 description: "Implement the result of /to-spec and /to-tickets in code."
-disable-model-invocation: true
 ---
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
@@ -39,7 +38,7 @@ If the spec has more than ~15 tickets, prefer one `/implement <ticket>` session 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch (a separate copy of the tree, so parallel `make -j` runs never collide over object files). Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - reads the spec and its ticket by **absolute path in the main checkout** - `.scratch/` is usually untracked, so a worktree does not contain it;
-   - calls the Skill tool with `tdd` to build the ticket, writing the test at the seam the ticket names (a test binary wired into the `test` target that links the real object, not a copy-pasted helper);
+   - reads `~/.pi/agent/prompts/tdd.md` and works its red → green loop to build the ticket, writing the test at the seam the ticket names (a test binary wired into the `test` target that links the real object, not a copy-pasted helper);
    - writes C in Linux kernel coding style unless the repo documents otherwise;
    - marks its ticket file `**Status:** in-progress` when it starts, and merges the integration branch tip into its own branch before reporting done
 
@@ -47,7 +46,7 @@ If the spec has more than ~15 tickets, prefer one `/implement <ticket>` session 
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, read `~/.pi/agent/prompts/code-review.md` and run that review on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
 8. Close out locally: set the spec to `**Status:** done` and add a `## Completed` section listing the ticket numbers, the integration branch, and its commits. If a draft PR exists (user asked for one), mark it ready for review. Report the integration branch.
 
